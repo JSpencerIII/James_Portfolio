@@ -1,27 +1,52 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
-import About from './pages/About'
-import Projects from './pages/Projects'
-import Contact from './pages/Contact'
-import ThreeBackground from './components/ThreeBackground'
 import Navbar from './components/Navbar'
 import './App.css'
 
-function App() {
+const About = lazy(() => import('./pages/About'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Contact = lazy(() => import('./pages/Contact'))
+const ThreeBackground = lazy(() => import('./components/ThreeBackground'))
+
+const DIMMED_ROUTES = new Set(['/about', '/projects'])
+
+function RouteFallback() {
   return (
-    <BrowserRouter>
-      <div className="relative min-h-screen bg-slate-900 text-white overflow-hidden">
-        <ThreeBackground />
-        <Navbar />
-        <div className="relative z-10">
+    <div className="min-h-screen flex items-center justify-center text-slate-400 text-sm">
+      Loading...
+    </div>
+  )
+}
+
+function AppShell() {
+  const { pathname } = useLocation()
+  const isDimmedRoute = DIMMED_ROUTES.has(pathname)
+
+  return (
+    <div className="relative min-h-screen bg-slate-900 text-white overflow-hidden">
+      <Suspense fallback={null}>
+        <ThreeBackground dimmed={isDimmedRoute} />
+      </Suspense>
+      <Navbar />
+      <div className="relative z-10">
+        <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/contact" element={<Contact />} />
           </Routes>
-        </div>
+        </Suspense>
       </div>
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
     </BrowserRouter>
   )
 }
