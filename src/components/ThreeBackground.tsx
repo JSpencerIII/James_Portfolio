@@ -30,7 +30,11 @@ function AnimatedSphere() {
     )
 }
 
-function ThreeBackground() {
+interface ThreeBackgroundProps {
+    dimmed?: boolean
+}
+
+function ThreeBackground({ dimmed = false }: ThreeBackgroundProps) {
     return (
         <div className="fixed inset-0 z-0 pointer-events-none">
             <Canvas camera={{ position: [0, 0, 5] }}>
@@ -39,6 +43,12 @@ function ThreeBackground() {
                 <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
                 <AnimatedSphere />
             </Canvas>
+            <div
+                aria-hidden="true"
+                className={`absolute inset-0 bg-slate-950/70 backdrop-blur-[2px] transition-opacity duration-500 ${
+                    dimmed ? 'opacity-100' : 'opacity-0'
+                }`}
+            />
         </div>
     )
 }

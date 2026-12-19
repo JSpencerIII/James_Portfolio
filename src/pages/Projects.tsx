@@ -1,33 +1,16 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import Surface from '../components/Surface'
+import ProjectModal from '../components/ProjectModal'
+import { projects } from '../data/projects'
+import type { Project } from '../data/projects'
 
 function Projects() {
-    const projects = [
-        {
-            id: 1,
-            title: "Project Alpha",
-            description: "A cutting-edge web application built with React and Node.js. Features real-time data synchronization and a responsive UI.",
-            tags: ["React", "Node.js", "Socket.io"],
-            gradient: "from-pink-500 to-rose-500"
-        },
-        {
-            id: 2,
-            title: "Neon Dashboard",
-            description: "An analytics dashboard with dark mode and data visualization. Optimized for performance and accessibility.",
-            tags: ["TypeScript", "D3.js", "Tailwind"],
-            gradient: "from-purple-500 to-indigo-500"
-        },
-        {
-            id: 3,
-            title: "E-Commerce API",
-            description: "A scalable RESTful API for a modern e-commerce platform. Includes authentication, payment processing, and inventory management.",
-            tags: ["Express", "MongoDB", "Stripe"],
-            gradient: "from-cyan-500 to-blue-500"
-        }
-    ]
+    const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
     return (
-        <div className="min-h-screen p-6 md:p-12">
-            <div className="max-w-6xl mx-auto space-y-12">
+        <div className="min-h-screen p-6 pt-28 md:p-12 md:pt-28">
+            <div className="max-w-6xl mx-auto space-y-10">
                 {/* Header */}
                 <header className="flex justify-between items-center">
                     <Link to="/" className="text-slate-400 hover:text-white transition-colors flex items-center gap-2">
@@ -35,49 +18,83 @@ function Projects() {
                     </Link>
                 </header>
 
-                <div className="space-y-4 text-center md:text-left animate-fade-in-up">
+                <Surface as="section" className="space-y-4 text-center md:text-left p-6 md:p-8 rounded-2xl animate-fade-in-up">
                     <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
                         My Projects
                     </h1>
-                    <p className="text-xl text-slate-400 max-w-2xl">
-                        Here are some of the projects I've worked on. Each one represents a unique challenge and a learning opportunity.
+                    <p className="text-lg md:text-xl text-slate-300 max-w-2xl">
+                        Backend architecture, Linux systems troubleshooting, and event-driven cloud automation—select any card to inspect the details.
                     </p>
-                </div>
+                </Surface>
 
                 {/* Projects Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
                     {projects.map((project) => (
-                        <div
+                        <Surface
+                            as="article"
                             key={project.id}
-                            className="group bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-slate-600 transition-all hover:shadow-2xl hover:-translate-y-1"
+                            className="group flex flex-col h-full rounded-xl overflow-hidden hover:border-white/25 transition-all hover:shadow-2xl hover:-translate-y-1"
                         >
-                            {/* Image Placeholder */}
-                            <div className={`h-48 w-full bg-gradient-to-br ${project.gradient} opacity-80 group-hover:opacity-100 transition-opacity`} />
+                            {/* Visual Banner */}
+                            <div className={`relative h-44 w-full shrink-0 bg-gradient-to-br ${project.gradient} opacity-85 group-hover:opacity-100 transition-opacity p-5 flex flex-col justify-between`}>
+                                <div className="flex justify-between items-start gap-2">
+                                    {project.status && (
+                                        <span
+                                            className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase backdrop-blur-md border ${
+                                                project.statusVariant === 'in-progress'
+                                                    ? 'bg-slate-950/75 text-amber-300 border-amber-400/50'
+                                                    : 'bg-slate-950/60 text-white border-white/20'
+                                            }`}
+                                        >
+                                            {project.status}
+                                        </span>
+                                    )}
+                                </div>
+                                <p className="text-xs font-medium text-white/90 bg-slate-950/45 backdrop-blur-sm border border-white/15 rounded-lg px-3 py-1.5 w-fit">
+                                    {project.subtitle}
+                                </p>
+                            </div>
 
-                            <div className="p-6 space-y-4">
-                                <h3 className="text-2xl font-bold text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-slate-300 transition-colors">
+                            {/* Card Body */}
+                            <div className="flex flex-col flex-1 p-6 gap-4">
+                                <h2 className="text-2xl font-bold text-white leading-snug">
                                     {project.title}
-                                </h3>
-                                <p className="text-slate-400 leading-relaxed">
+                                </h2>
+                                <p className="text-slate-300 text-sm md:text-base leading-relaxed">
                                     {project.description}
                                 </p>
 
-                                <div className="flex flex-wrap gap-2 pt-2">
-                                    {project.tags.map((tag) => (
-                                        <span key={tag} className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-700 text-slate-300 border border-slate-600">
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
+                                {/* Footer / CTA pinned to bottom for equal-height alignment */}
+                                <div className="mt-auto pt-4 space-y-4">
+                                    <div className="flex flex-wrap gap-2">
+                                        {project.tags.map((tag) => (
+                                            <span
+                                                key={tag}
+                                                className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-900/80 text-slate-300 border border-white/10"
+                                            >
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
 
-                                <button className="w-full mt-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-semibold transition-colors">
-                                    View Details
-                                </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedProject(project)}
+                                        className="w-full py-2.5 bg-slate-800/90 hover:bg-gradient-to-r hover:from-blue-600 hover:to-purple-600 border border-white/10 hover:border-transparent rounded-lg text-sm font-semibold text-white transition-all cursor-pointer"
+                                    >
+                                        View Details
+                                    </button>
+                                </div>
                             </div>
-                        </div>
+                        </Surface>
                     ))}
                 </div>
             </div>
+
+            <ProjectModal
+                project={selectedProject}
+                onClose={() => setSelectedProject(null)}
+            />
         </div>
     )
 }

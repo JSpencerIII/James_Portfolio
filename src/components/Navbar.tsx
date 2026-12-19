@@ -14,7 +14,7 @@ const Navbar = () => {
         <nav className="fixed top-0 left-0 w-full z-50 p-6">
             <div className="max-w-7xl mx-auto flex justify-between items-center bg-slate-900/40 backdrop-blur-md border border-slate-700/50 rounded-2xl px-6 py-3 shadow-xl">
                 <Link to="/" className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
-                    JP
+                    JS
                 </Link>
 
                 <div className="flex gap-8">
