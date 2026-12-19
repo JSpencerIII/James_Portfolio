@@ -153,9 +153,9 @@ const Contact = () => {
                     </a>
                     <span className="h-3.5 w-px bg-white/15" aria-hidden="true" />
                     <a
-                        href="https://www.linkedin.com"
+                        href="https://www.linkedin.com/in/james-spencer-ab9653246"
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 transition-colors hover:text-white"
                     >
                         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
